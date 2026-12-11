@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storage Monitor — External PC Setup Guide, Architecture &amp; Dependency Audit</title>
+  <style>
+    :root {
+      --bg-canvas: #f8f9fa;
+      --bg-surface: #ffffff;
+      --bg-recessed: #f1f3f4;
+      --border: #e3e5e8;
+      --border-strong: #dadce0;
+      --text-primary: #1f1f1f;
+      --text-secondary: #444746;
+      --text-muted: #5f6368;
+      --accent: #3a5a80;
+      --accent-soft: #eff4fa;
+      --accent-border: #cfdeee;
+      --sage-bg: #eef5f1;
+      --sage-text: #2d5a45;
+      --sage-border: #cfe0d7;
+      --amber-bg: #fbf5eb;
+      --amber-text: #785320;
+      --amber-border: #ead8bc;
+      --rose-bg: #faf0f1;
+      --rose-text: #7c3942;
+      --rose-border: #ebd0d3;
+      --code-bg: #0f1115;
+      --code-text: #e6e8ec;
+    }
+
+    body.dark {
+      --bg-canvas: #09090b;
+      --bg-surface: #111113;
+      --bg-recessed: #0d0d0f;
+      --border: #242429;
+      --border-strong: #323238;
+      --text-primary: #f4f4f5;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --accent: #82a8d1;
+      --accent-soft: #111924;
+      --accent-border: #233347;
+      --sage-bg: #101c17;
+      --sage-text: #8ec4ab;
+      --sage-border: #21382e;
+      --amber-bg: #1c160e;
+      --amber-text: #d6b17a;
+      --amber-border: #382c1c;
+      --rose-bg: #1c1114;
+      --rose-text: #d4969e;
+      --rose-border: #382127;
+      --code-bg: #08080a;
+      --code-text: #e4e4e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-recessed);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill-sage {
+      background: var(--sage-bg);
+      color: var(--sage-text);
+      border-color: var(--sage-border);
+    }
+
+    .pill-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .pill-rose {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-recessed);
+      color: var(--text-primary);
+    }
+
+    .theme-btn {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 9999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-recessed);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 78ch;
+    }
+
+    .meta-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-box {
+      background: var(--bg-recessed);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    section.card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+    }
+
+    section.card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    section.card .lead {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    p, li {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--text-primary);
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 10px 0 16px;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .callout {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left-color: #b88b4a;
+      color: var(--amber-text);
+    }
+
+    .callout-blue {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      border-left-color: #5b7fa6;
+      color: var(--text-secondary);
+    }
+
+    .callout-sage {
+      background: var(--sage-bg);
+      border-color: var(--sage-border);
+      border-left-color: #5c8d76;
+      color: var(--sage-text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    th {
+      background: var(--bg-recessed);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>Storage Monitor — Portable Handoff Guide</span>
+        <span class="pill pill-sage">Offline HTML Guide</span>
+      </div>
+      <nav class="nav-links" aria-label="Guide sections">
+        <a href="#setup">Setup Steps</a>
+        <a href="#structure">Project Structure</a>
+        <a href="#dependencies">Dependency &amp; Risk Audit</a>
+        <a href="#backend">Backend Integration</a>
+        <button type="button" class="theme-btn" id="themeToggle">Switch to Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="pill pill-blue">Next.js 16.5.1 App Router</span>
+        <span class="pill">React 19.3.1 + TypeScript 5.9.3</span>
+        <span class="pill">Zero node_modules in ZIP</span>
+      </div>
+      <h1>External PC Setup Guidelines, Architecture &amp; Dependency Audit</h1>
+      <p>
+        Self-contained setup manual for migrating and continuing development of the Fortune 500 SharePoint storage monitoring and utilization trend platform (<code>sharepoint-storage-monitor-mvp</code> v0.1.0) on another Windows, macOS, or Linux workstation.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Verified Runtime</span>
+          <span class="meta-value">Node.js v22.23.5 / npm 10.9.9</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Minimum Runtime</span>
+          <span class="meta-value">Node.js 20.9+ LTS / npm 10+</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Direct Runtime Packages</span>
+          <span class="meta-value">3 packages (All MIT)</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Resolved Lockfile Total</span>
+          <span class="meta-value">451 packages (package-lock.json)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="card">
+      <h2>1. Setup Guidelines for an External PC</h2>
+      <p class="lead">
+        The portable ZIP excludes <code>node_modules/</code>, <code>.next/</code>, and compiled artifacts so native binaries resolve cleanly for the target host OS and CPU architecture.
+      </p>
+
+      <h3><span class="step-badge">1</span>Verify Prerequisites on the Target Machine</h3>
+      <ul>
+        <li><strong>Node.js (LTS):</strong> Install <strong>Node.js 20.9+ or 22.x LTS</strong> (tested with Node <code>v22.23.5</code> and npm <code>10.9.9</code>).</li>
+        <li><strong>Check versions in a terminal:</strong> Run <code>node -v</code> and <code>npm -v</code> (on Windows PowerShell with restricted script policies, use <code>npm.cmd -v</code>).</li>
+      </ul>
+
+      <h3><span class="step-badge">2</span>Extract the Portable ZIP Archive</h3>
+      <p>Extract <code>storage-monitor-portable.zip</code> into a working folder (avoid OneDrive-synced paths with heavy antivirus locking if builds feel slow).</p>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="unzip-cmd">Copy</button>
+        <pre id="unzip-cmd"># Windows PowerShell
+Expand-Archive -Path .\storage-monitor-portable.zip -DestinationPath .\storage-monitor
+cd .\storage-monitor
+
+# macOS / Linux
+unzip storage-monitor-portable.zip -d storage-monitor
+cd storage-monitor</pre>
+      </div>
+
+      <h3><span class="step-badge">3</span>Configure Environment Variables (Optional for Local Simulation)</h3>
+      <p>By default, <code>lib/data-source/index.ts</code> starts cleanly in portable mock SharePoint mode with no <code>.env</code> file needed. To prepare integration settings, copy <code>.env.example</code> to <code>.env.local</code>:</p>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="env-cmd">Copy</button>
+        <pre id="env-cmd"># Windows
+copy .env.example .env.local
+
+# macOS / Linux
+cp .env.example .env.local</pre>
+      </div>
+
+      <h3><span class="step-badge">4</span>Install Dependencies Cleanly from Lockfile</h3>
+      <p>Use <code>npm ci</code> so exact tested versions from <code>package-lock.json</code> are installed. Also check the corporate security flag below.</p>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="install-cmd">Copy</button>
+        <pre id="install-cmd"># Standard Windows PowerShell (safe when npm.ps1 execution policy is blocked)
+npm.cmd ci
+
+# Strict Enterprise Legal / Infosec Mode (omits optional LGPL-3.0 @img/sharp binaries, unused by this app)
+npm.cmd ci --omit=optional
+
+# macOS / Linux
+npm ci</pre>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Windows PowerShell Note:</strong> Enterprise Windows machines often block <code>.ps1</code> scripts (<code>ExecutionPolicy: Restricted</code>). Always use <code>npm.cmd</code> and <code>npx.cmd</code> in PowerShell, or open standard Command Prompt (<code>cmd.exe</code>).
+      </div>
+
+      <h3><span class="step-badge">5</span>Run Development Server or Production Build</h3>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="run-cmd">Copy</button>
+        <pre id="run-cmd"># Start development server (http://localhost:3000)
+npm.cmd run dev
+
+# Full quality verification & production server
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run start
+
+# Run on an alternate port (if 3000 is busy)
+npx.cmd next start -p 3001</pre>
+      </div>
+
+      <h3><span class="step-badge">6</span>Corporate Proxy, Offline Network &amp; Telemetry Setup</h3>
+      <div class="callout callout-blue">
+        <strong>Google Font Fetch (`next/font/google` — Lexend):</strong> <code>app/layout.tsx</code> loads Google Font <code>Lexend</code> via <code>next/font/google</code>. During <code>npm run build</code> or <code>npm run dev</code>, Next.js fetches the WOFF2 font files from <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>.
+        <ul style="margin-bottom:0;">
+          <li>Behind a corporate HTTPS proxy: set <code>HTTPS_PROXY</code> and optionally <code>NODE_EXTRA_CA_CERTS=C:\certs\corp-root.pem</code> before running <code>npm run build</code>.</li>
+          <li>On a completely air-gapped machine: download <code>Lexend</code> WOFF2 files locally and swap <code>Lexend</code> in <code>app/layout.tsx</code> from <code>next/font/google</code> to <code>next/font/local</code>.</li>
+        </ul>
+      </div>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="telemetry-cmd">Copy</button>
+        <pre id="telemetry-cmd"># Recommended on Fortune 500 internal workstations: disable Next.js anonymous telemetry
+npx.cmd next telemetry disable</pre>
+      </div>
+    </section>
+
+    <section id="structure" class="card">
+      <h2>2. Project Structure &amp; File Responsibilities</h2>
+      <p class="lead">
+        Clean modular separation across routing, presentation components, deterministic statistical pipelines, mock SharePoint seed stores, and API adapters.
+      </p>
+
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" data-copy="tree-view">Copy</button>
+        <pre id="tree-view">storage-monitor-portable/
+├── app/                              # Next.js App Router pages &amp; REST API endpoints
+│   ├── layout.tsx                    # Root shell: Lexend font, ThemeProvider, PipelineProvider, AppShell
+│   ├── page.tsx                      # / — Main Operations Dashboard
+│   ├── ingestion/page.tsx            # /ingestion — CSV paste/upload &amp; SharePoint poll queue
+│   ├── files/page.tsx                # /files — Ingested SharePoint/CSV export catalog
+│   ├── files/[fileId]/page.tsx       # /files/[id] — Normalized row-level export drilldown
+│   ├── anomalies/page.tsx            # /anomalies — &gt;2σ outliers excluded + data caveats audit
+│   ├── rules/page.tsx                # /rules — Guardrails table &amp; interactive formula simulator
+│   ├── ml-stage/page.tsx             # /ml-stage — Deterministic OLS vs Phase-2 MLOps promotion gates
+│   ├── architecture/page.tsx         # /architecture — Backend integration contract &amp; JSON preview
+│   └── api/
+│       ├── dashboard/route.ts        # GET  /api/dashboard         -> DashboardContract JSON
+│       ├── files/route.ts            # GET  /api/files             -> Processed export catalog
+│       ├── files/[fileId]/route.ts   # GET  /api/files/[fileId]    -> Raw/normalized rows for a file
+│       ├── ingest/csv/route.ts       # POST /api/ingest/csv        -> Parse uploaded/pasted CSV export
+│       ├── pipeline/run/route.ts     # POST /api/pipeline/run      -> Execute queued SharePoint poll cycle
+│       ├── pipeline/reset/route.ts   # POST /api/pipeline/reset    -> Reset in-memory mock telemetry state
+│       ├── narrative/context/route.ts# PATCH /api/narrative/context-> Update audience/system/period framing
+│       └── resources/[resourceId]/route.ts # GET /api/resources/[id] -> Per-resource trend &amp; residuals
+├── components/
+│   ├── icons.tsx                     # Custom zero-dependency inline SVG icons (incl. SparkIcon)
+│   ├── layout/
+│   │   ├── app-shell.tsx             # Persistent sidebar navigation, header sync controls, telemetry footer
+│   │   ├── pipeline-provider.tsx     # Client auto-sync polling loop (15s/30s/60s) &amp; shared API state
+│   │   └── theme-provider.tsx        # Dark charcoal (#09090b) / Light (#f8f9fa) persisted theme state
+│   ├── dashboard/
+│   │   ├── agent-insights-bar.tsx    # Autonomous Capacity Agent strip with proactive breach/caveat pills
+│   │   ├── live-activity-panel.tsx   # Worker status, parse health, and Live Operations event timeline
+│   │   └── resource-detail-drawer.tsx# Viewport-centered (createPortal) verification modal with OLS chart
+│   ├── charts/
+│   │   ├── multi-resource-trajectory-chart.tsx # Top 6 series multi-line SVG chart with interactive crosshair
+│   │   ├── utilization-trend-chart.tsx         # Per-resource OLS regression line, ±2σ band &amp; threshold SVG
+│   │   ├── ingestion-throughput-chart.tsx      # Daily ingested observations vs &gt;2σ outlier stacked bars
+│   │   ├── guardrail-distribution-chart.tsx    # Rule outcome breakdown bar &amp; parse rate
+│   │   └── mini-sparkline.tsx                  # Inline trend shape SVG for the series ledger table
+│   ├── ui/                           # Reusable primitives: metric-card, status-badge, breathing-dot, number-ticker, section-header
+│   └── views/                        # Client views rendered by each App Router page
+├── lib/
+│   ├── format.ts                     # UTC timestamp, duration, and byte size formatters
+│   ├── pipeline/
+│   │   ├── trend-math.ts             # OLS slope, 2σ outlier filter, breach date formula, 95% CI, confidence rubric
+│   │   ├── csv-parser.ts             # Header normalization &amp; CSV/TSV row validator (resource, metric, timestamp, value)
+│   │   └── narrative-generator.ts    # Executive summary, Per-Resource table, Outliers table &amp; Markdown report
+│   └── data-source/
+│       ├── contract.ts               # UtilizationDataSource TypeScript interface
+│       ├── index.ts                  # Single swap factory (PIPELINE_DATA_SOURCE=mock vs api)
+│       └── mock-store.ts             # Stateful in-memory SharePoint drop simulator &amp; run history
+├── data/mock-utilization-exports.ts  # Realistic Fortune 500 regional SharePoint CSV datasets + paste sample
+├── types/pipeline.ts                 # Shared strict TypeScript contracts across UI &amp; API routes
+├── styles/globals.css                # Tailwind v4 tokens, Lexend font binding, dark/light vars, keyframe animations
+├── package.json &amp; package-lock.json  # Direct &amp; locked dependency tree
+├── requirements.txt                  # Human/audit dependency &amp; runtime requirements manifest
+├── SETUP_GUIDE.html                  # This offline interactive setup &amp; dependency risk guide
+├── next.config.ts / tsconfig.json / postcss.config.mjs / eslint.config.mjs / .env.example / README.md / PRD.md</pre>
+      </div>
+    </section>
+
+    <section id="dependencies" class="card">
+      <h2>3. Dependencies, Licenses &amp; Risk Assessment</h2>
+      <p class="lead">
+        Complete audit inspected directly against <code>package.json</code> and all <code>451</code> resolved packages in <code>package-lock.json</code>. Zero third-party chart, UI-kit, animation, or HTTP client libraries were added.
+      </p>
+
+      <h3>A. Direct Dependencies (`package.json`) — Low Risk</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Pinned Version</th>
+              <th>Scope</th>
+              <th>License</th>
+              <th>Purpose &amp; Risk Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>next</code></td>
+              <td>16.5.1</td>
+              <td>Production</td>
+              <td><span class="pill pill-sage">MIT</span></td>
+              <td>App Router, SSR/RSC runtime, API route handlers, <code>next/font/google</code>. Core framework.</td>
+            </tr>
+            <tr>
+              <td><code>react</code> &amp; <code>react-dom</code></td>
+              <td>19.3.1</td>
+              <td>Production</td>
+              <td><span class="pill pill-sage">MIT</span></td>
+              <td>UI rendering runtime &amp; <code>createPortal</code> modal mounting. Note: React 19 uses <code>eslint-config-next@16.5.1</code> rules.</td>
+            </tr>
+            <tr>
+              <td><code>tailwindcss</code> &amp; <code>@tailwindcss/postcss</code></td>
+              <td>4.3.5</td>
+              <td>Dev / Build</td>
+              <td><span class="pill pill-sage">MIT</span></td>
+              <td>Tailwind v4 CSS-first utility styling via <code>@custom-variant dark</code>.</td>
+            </tr>
+            <tr>
+              <td><code>typescript</code></td>
+              <td>5.9.3</td>
+              <td>Dev / Build</td>
+              <td><span class="pill pill-sage">Apache-2.0</span></td>
+              <td>Strict compile-time type checking (<code>tsc --noEmit</code>).</td>
+            </tr>
+            <tr>
+              <td><code>eslint</code> &amp; <code>eslint-config-next</code></td>
+              <td>9.39.5 / 16.5.1</td>
+              <td>Dev / Lint</td>
+              <td><span class="pill pill-sage">MIT</span></td>
+              <td>Flat ESLint 9 configuration enforcing Next.js Core Web Vitals &amp; React hooks safety.</td>
+            </tr>
+            <tr>
+              <td><code>@types/node</code>, <code>@types/react</code>, <code>@types/react-dom</code></td>
+              <td>22.20.7 / 19.3.3 / 19.3.0</td>
+              <td>Dev / Types</td>
+              <td><span class="pill pill-sage">MIT</span></td>
+              <td>TypeScript declaration files only (not shipped in runtime).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. Risky, Copyleft, Native &amp; Operational Items to Know</h3>
+      <p>While direct packages are all MIT / Apache-2.0, an audit of <code>package-lock.json</code> (`451` resolved packages total) highlights the following transitive packages and operational behaviors every Fortune 500 reviewer should know:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item / Package Chain</th>
+              <th>License / Type</th>
+              <th>Scope</th>
+              <th>Risk &amp; Exact Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>@img/sharp-libvips-*</code>, <code>@img/sharp-win32-*</code>, <code>@img/sharp-wasm32</code><br /><small>(via optional <code>sharp@0.35.6</code> &larr; <code>next</code>)</small></td>
+              <td><span class="pill pill-rose">LGPL-3.0-or-later</span><br /><small>(14 of 27 sharp entries)</small></td>
+              <td>Optional Runtime<br />(14 LGPL packages)</td>
+              <td>
+                <strong>Legal / Binary Risk:</strong> Pulled optionally by Next.js for server-side <code>&lt;Image&gt;</code> optimization. This app uses custom inline SVGs and <strong>never calls <code>next/image</code></strong>. Install with <code>npm ci --omit=optional</code> on restricted corporate hosts to exclude all <code>@img/sharp-*</code> packages cleanly.
+              </td>
+            </tr>
+            <tr>
+              <td><code>lightningcss@1.33.0</code> &amp; platform bindings<br /><small>(via <code>@tailwindcss/node</code> &larr; <code>@tailwindcss/postcss</code>)</small></td>
+              <td><span class="pill pill-amber">MPL-2.0</span><br /><small>(Weak Copyleft + Native)</small></td>
+              <td>Dev / Build Only<br />(12 packages)</td>
+              <td>
+                <strong>License / Binary Risk:</strong> Tailwind CSS v4 uses Lightning CSS (Rust native addon) at CSS compile time. <code>MPL-2.0</code> applies per-file only if Lightning CSS source itself is modified, and it is a <code>devDependency</code> not required when running prebuilt <code>.next</code> artifacts via <code>npm start</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>axe-core@4.14.1</code><br /><small>(via <code>eslint-plugin-jsx-a11y</code> &larr; <code>eslint-config-next</code>)</small></td>
+              <td><span class="pill pill-amber">MPL-2.0</span></td>
+              <td>Dev / Lint Only<br />(1 package)</td>
+              <td>
+                <strong>License Note:</strong> Accessibility linting rules during <code>npm run lint</code>; zero presence in runtime bundles.
+              </td>
+            </tr>
+            <tr>
+              <td><code>caniuse-lite@1.0.30001832</code><br /><small>(via <code>browserslist</code> &amp; <code>next</code>)</small></td>
+              <td><span class="pill pill-blue">CC-BY-4.0</span></td>
+              <td>Runtime / Build Data</td>
+              <td>
+                <strong>Attribution License:</strong> Creative Commons Attribution 4.0 browser-support metadata. Standard in Next.js/Browserslist tooling, but disclose attribution if external distribution occurs.
+              </td>
+            </tr>
+            <tr>
+              <td><code>argparse@2.0.1</code> (<code>Python-2.0</code>, via <code>js-yaml</code>), <code>graceful-fs</code> / <code>minimatch</code> (<code>BlueOak-1.0.0</code>, via <code>enhanced-resolve</code> / <code>typescript-estree</code>), <code>language-subtag-registry</code> (<code>CC0-1.0</code>, via <code>language-tags</code>)</td>
+              <td><span class="pill">Permissive Non-MIT</span></td>
+              <td>Dev Only<br />(5 packages)</td>
+              <td>
+                Pulled transitively by ESLint / TypeScript tooling. Safe permissive licenses, dev-time only.
+              </td>
+            </tr>
+            <tr>
+              <td>Native Addons: <code>@next/swc-*</code> (<code>MIT</code>) &amp; <code>@tailwindcss/oxide-*</code> (<code>MIT</code>)</td>
+              <td><span class="pill pill-amber">Native .node Binaries</span></td>
+              <td>Build / Optional Platform</td>
+              <td>
+                <strong>Corporate Firewall / AV Risk:</strong> Architecture-specific prebuilt native addons are fetched on <code>npm ci</code>. Ensure your corporate npm proxy (Nexus / Artifactory) mirrors scoped npm binaries, and never commit/zip <code>node_modules</code> across differing OS architectures (e.g., Windows dev box &rarr; Linux Docker container).
+              </td>
+            </tr>
+            <tr>
+              <td><code>next/font/google</code> (<code>Lexend</code>)</td>
+              <td><span class="pill pill-amber">Outbound Build Call</span></td>
+              <td>Build &amp; Dev Startup</td>
+              <td>
+                <strong>Air-Gap Risk:</strong> Fetches font files from Google Fonts during <code>next dev</code> / <code>next build</code>. Pre-built output (<code>.next/</code>) inlines local font assets for runtime, or convert <code>app/layout.tsx</code> to <code>next/font/local</code> if build servers have zero internet access.
+              </td>
+            </tr>
+            <tr>
+              <td><code>MockUtilizationDataSource</code> Memory Persistence</td>
+              <td><span class="pill pill-blue">Architecture Behavior</span></td>
+              <td>Runtime State</td>
+              <td>
+                Pasted/uploaded CSV imports and SharePoint simulated sync cycles live inside Node process memory (<code>lib/data-source/mock-store.ts</code>) and reset cleanly on server restart until backed by PostgreSQL/SQLite.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Lockfile License Distribution (`451` total resolved packages in `package-lock.json`)</h3>
+      <p>
+        <code>MIT</code>: 357 &middot; <code>Apache-2.0</code>: 34 &middot; <code>ISC</code>: 16 &middot; <code>MPL-2.0</code>: 13 &middot; <code>LGPL-3.0-or-later</code>: 10 &middot; <code>BSD-2-Clause</code>: 7 &middot; <code>Apache-2.0 AND LGPL-3.0-or-later[/MIT]</code>: 4 &middot; <code>BlueOak-1.0.0</code>: 3 &middot; <code>BSD-3-Clause</code>: 2 &middot; <code>0BSD</code>: 2 &middot; <code>Python-2.0</code>: 1 &middot; <code>CC-BY-4.0</code>: 1 &middot; <code>CC0-1.0</code>: 1.
+      </p>
+    </section>
+
+    <section id="backend" class="card">
+      <h2>4. Retrofitting Live SharePoint, Database &amp; ML Backend</h2>
+      <p class="lead">
+        All UI components communicate through typed API routes backed by a single swappable repository interface.
+      </p>
+      <div class="callout callout-sage">
+        <strong>Single Swap Point:</strong> Open <code>lib/data-source/index.ts</code> and <code>lib/data-source/contract.ts</code>. Implement <code>UtilizationDataSource</code> (e.g., <code>ApiUtilizationDataSource</code>) to call Microsoft Graph API (<code>/sites/{siteId}/drives/{driveId}/items</code>), ExcelJS/CSV batch parsers, and PostgreSQL/SQLite time-series storage, then set <code>PIPELINE_DATA_SOURCE=api</code> and <code>PIPELINE_API_BASE_URL</code> in <code>.env.local</code>.
+      </div>
+      <ul>
+        <li><strong>Deterministic Guardrails Remain Reusable:</strong> Keep <code>lib/pipeline/trend-math.ts</code> as the exact specification (14+ point / 14+ day gate, 2σ anomaly exclusion reported separately, linear breach projection only when an explicit threshold is supplied).</li>
+        <li><strong>UI Compatibility Guarantee:</strong> As long as <code>GET /api/dashboard</code> returns the <code>DashboardContract</code> schema defined in <code>types/pipeline.ts</code>, all charts, the Autonomous Capacity Agent bar, active series ledger, and verification modals work without rewriting UI code.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      Storage Monitor Portable Distribution &middot; Node.js v22.23.5 / Next.js 16.5.1 App Router &middot; Excludes node_modules for clean cross-platform setup
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = document.body.classList.toggle('dark');
+          btn.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const targetId = copyBtn.getAttribute('data-copy');
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (!el) return;
+          const text = el.innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

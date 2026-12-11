@@ -1,0 +1,64 @@
+# ==============================================================================
+# Storage Monitor — Portable Dependency & Environment Requirements Manifest
+# ==============================================================================
+# NOTE: This is a Next.js App Router (Node.js / TypeScript) application.
+# On an external PC, install packages cleanly using Node's lockfile:
+#   npm ci                  (standard full install from package-lock.json)
+#   npm ci --omit=optional  (recommended if Infosec restricts optional LGPL sharp binaries)
+#
+# Do NOT run "pip install -r requirements.txt" — this file documents pinned
+# runtime, npm package, license, and optional future backend requirements for
+# enterprise handoff, security review, and IT provisioning checklists.
+# ==============================================================================
+
+# --- 1. SYSTEM RUNTIME PREREQUISITES ---
+# Runtime: Node.js >= 20.9.0 LTS (Built & verified on Node.js v22.23.5)
+# Package Manager: npm >= 10.0.0 (Verified on npm 10.9.9)
+# OS Compatibility: Windows 10/11 (use npm.cmd in restricted PowerShell), macOS, Linux
+# Browser Font Build Note: next/font/google fetches Lexend from fonts.googleapis.com at build/dev time.
+
+# --- 2. PINNED PRODUCTION DEPENDENCIES (package.json, all MIT) ---
+# next==16.5.1
+# react==19.3.1
+# react-dom==19.3.1
+
+# --- 3. PINNED DEVELOPMENT / BUILD DEPENDENCIES (package.json, MIT / Apache-2.0) ---
+# tailwindcss==4.3.5                 (MIT)
+# @tailwindcss/postcss==4.3.5        (MIT)
+# typescript==5.9.3                  (Apache-2.0)
+# eslint==9.39.5                     (MIT)
+# eslint-config-next==16.5.1         (MIT)
+# @types/node==22.20.7               (MIT)
+# @types/react==19.3.3               (MIT)
+# @types/react-dom==19.3.0           (MIT)
+
+# --- 4. NOTABLE TRANSITIVE / OPTIONAL PACKAGES (451 total resolved in package-lock.json) ---
+# Review before deploying into regulated Fortune 500 internal registries:
+#
+# [OPTIONAL PROD] sharp==0.35.6 (Apache-2.0) -> 27 @img/sharp-* entries (14 LGPL-3.0-or-later)
+#   Status: Optional dependency of next@16.5.1 for next/image optimization (unused by this app).
+#   Mitigation: Use "npm ci --omit=optional" to omit optional @img/sharp-* completely.
+#
+# [DEV/BUILD ONLY] lightningcss==1.33.0 & platform binaries (via @tailwindcss/node)
+#   License: MPL-2.0 (weak file-level copyleft; native binary build addon; 12 packages)
+#
+# [DEV/LINT ONLY] axe-core==4.14.1 (via eslint-plugin-jsx-a11y)
+#   License: MPL-2.0 (not included in production runtime bundle)
+#
+# [TRANSITIVE] caniuse-lite==1.0.30001832 (CC-BY-4.0, via browserslist & next),
+#   argparse==2.0.1 (Python-2.0, dev, via js-yaml),
+#   graceful-fs==4.2.12 (BlueOak-1.0.0, dev, via enhanced-resolve),
+#   minimatch==11.0.12 (BlueOak-1.0.0, dev, @typescript-eslint/typescript-estree),
+#   @isaacs/nonrecursive-glob-match==1.1.0 (BlueOak-1.0.0, dev),
+#   language-subtag-registry==0.3.23 (CC0-1.0, dev, via language-tags)
+
+# --- 5. LOCKFILE VERIFICATION SUMMARY ---
+# MIT: 357 | Apache-2.0: 34 | ISC: 16 | MPL-2.0: 13 | LGPL-3.0-or-later: 10
+# BSD-2-Clause: 7 | Apache-2.0/LGPL-3.0-or-later/MIT variants: 4 | BlueOak-1.0.0: 3
+# BSD-3-Clause: 2 | 0BSD: 2 | Python-2.0: 1 | CC-BY-4.0: 1 | CC0-1.0: 1
+
+# --- 6. FUTURE TARGET MACHINE INTEGRATION NOTES (NOT REQUIRED FOR CURRENT BUILD) ---
+# When connecting live SharePoint ingestion & persistent DB on target host:
+# - Microsoft Graph SharePoint API credentials (see .env.example: SHAREPOINT_*)
+# - Optional Python/backend worker packages if splitting ETL or MLOps Phase 2 out-of-process:
+#   fastapi, uvicorn, openpyxl, pandas, statsmodels, msal, requests, mlflow
